@@ -51,6 +51,15 @@ GameData::GameData(): levelCount(1) {
 
     levelCount = 1;
 
+    // Combine the weapon and spell list together
+    for (int i = 0; i < weaponList.size(); i++) {
+        bothItemLists.push_back(new Weapon(weaponList[i]));
+    }
+    
+    for (int i = 0; i < spellList.size(); i++) {
+        bothItemLists.push_back(new Spell(spellList[i]));
+    }
+
     theShop.fillShop(getBothLists());
 }
 
@@ -67,22 +76,13 @@ void GameData::setLvlCount(const int& level) {
 }
 
 std::vector<Item*> GameData::getBothLists() {
-    bothItemLists.clear();
-
-    for (int i = 0; i < weaponList.size(); i++) {
-        bothItemLists.push_back(new Weapon(weaponList[i]));
-    }
-    
-    for (int i = 0; i < spellList.size(); i++) {
-        bothItemLists.push_back(new Spell(spellList[i]));
-    }
-
-    return bothItemLists;
+    return this->bothItemLists;
 }
 
 void GameData::clearBothLists() {
-    for (int i = 0; i < bothItemLists.size(); i++) {
-        delete bothItemLists[i];
+    // Modify to use iterator
+    for (Item* ptr: bothItemLists) {
+        delete ptr;
     }
     bothItemLists.clear();
 }
